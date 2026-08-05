@@ -1,0 +1,45 @@
+schema_version: "1.0"
+
+extension:
+  id: contract-guard
+  name: "Cloopen API Contract Guard"
+  version: "0.1.0"
+  description: "Compare baseline vs candidate OpenAPI contracts at the after_plan stage to detect breaking changes (PASS/FAIL/UNVERIFIABLE). Advisory, offline, read-only."
+  author: cloopen
+  repository: "https://github.com/howardhe0329/cloopen-api-contract-guard.git"
+  license: MIT
+
+requires:
+  speckit_version: ">=0.15.0"
+  tools:
+    - name: python3
+      required: true
+
+provides:
+  commands:
+    - name: speckit.contract-guard.check
+      file: commands/speckit.contract-guard.check.md
+      description: "Run OpenAPI contract compatibility check and emit a traceable PASS/FAIL/UNVERIFIABLE report"
+
+  config:
+    - name: "contract-guard-config.yml"
+      template: "config-template.yml"
+      description: "Contract Guard configuration (baseline/candidate paths, rules, allowlist, scope)"
+      required: false
+
+hooks:
+  after_plan:
+    command: speckit.contract-guard.check
+    optional: true
+    description: "Compare baseline vs candidate OpenAPI contracts for breaking changes (advisory by default; non-blocking pending R3 validation)"
+
+tags:
+  - "openapi"
+  - "contract"
+  - "breaking-changes"
+
+config:
+  defaults:
+    block_on_fail: false
+    api_major_version_source: "info_version"
+    candidate_scope: "full"

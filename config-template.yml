@@ -1,0 +1,34 @@
+# Cloopen API Contract Guard configuration
+# Copied to .specify/extensions/contract-guard/contract-guard-config.yml on install.
+# Paths are repo-relative; candidate_path MUST be a single feature-directory-relative file.
+
+baseline_path: "samples/baseline.openapi.yaml"      # required; missing -> baseline_missing
+candidate_path: "contracts/candidate.openapi.json"  # required; feature-dir single file; no glob/current
+
+allowlist_path: ""    # optional; pure-data exceptions (FR-013)
+
+candidate_scope: "full"   # full-surface assertion (FR-019/SC-014); not "full" -> UNVERIFIABLE
+
+# Rule toggles (default all on). Corrected 13-rule set.
+rules:
+  endpoint.removed: true
+  method.changed: true
+  request_param.required_added: true
+  request_param.required_tightened: true
+  request_param.type_changed: true
+  request_body.required_added: true
+  request_body.type_changed: true
+  request_body.enum_shrunk: true
+  request_body.media_type_changed: true
+  response_field.removed: true
+  response_field.type_changed: true
+  response_enum.shrunk: true
+  response_status.removed: true
+
+# API major-version source (FR-015; R5 = pre-implementation validation assumption)
+api_major_version_source: "info_version"   # explicit | info_version | server_prefix
+api_major_version: ""                       # explicit override (e.g. "1")
+
+# Behavior (FR-014)
+block_on_fail: false     # advisory default; true => CI/gating fails on non-zero exit
+report_dir: ""           # default <feature_dir>/reports
