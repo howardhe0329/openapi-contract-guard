@@ -1,4 +1,4 @@
-"""Data model for Cloopen API Contract Guard (language-agnostic structures as Python dataclasses)."""
+"""Data model for OpenAPI Contract Guard (language-agnostic structures as Python dataclasses)."""
 from __future__ import annotations
 
 import hashlib

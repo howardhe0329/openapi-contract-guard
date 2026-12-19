@@ -1,4 +1,4 @@
-# Cloopen API Contract Guard configuration
+# OpenAPI Contract Guard configuration
 # Copied to .specify/extensions/contract-guard/contract-guard-config.yml on install.
 # Paths are repo-relative; candidate_path MUST be a single feature-directory-relative file.
 

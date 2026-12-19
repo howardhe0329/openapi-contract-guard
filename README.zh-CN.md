@@ -1,4 +1,4 @@
-# Cloopen API Contract Guard
+# OpenAPI Contract Guard
 
 [English](./README.md) | **简体中文**
 
@@ -62,7 +62,7 @@ specify extension add ./extension --dev
 
 # 远程安装（从 GitHub）
 specify extension add contract-guard \
-  --from https://github.com/howardhe0329/cloopen-api-contract-guard/archive/refs/heads/master.tar.gz
+  --from https://github.com/howardhe0329/openapi-contract-guard/archive/refs/heads/master.tar.gz
 
 # 验证
 specify extension list | grep contract-guard
