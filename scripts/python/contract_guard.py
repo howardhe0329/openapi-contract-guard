@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cloopen API Contract Guard entrypoint.
+"""OpenAPI Contract Guard entrypoint.
 
 Orchestrates: config -> load -> full-surface -> diff -> allowlist -> verdict -> report -> exit.
 Consumes the STRUCTURED RESULTS produced by config.py / loader.py and maps them to the report's

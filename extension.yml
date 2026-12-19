@@ -2,11 +2,11 @@ schema_version: "1.0"
 
 extension:
   id: contract-guard
-  name: "Cloopen API Contract Guard"
+  name: "OpenAPI Contract Guard"
   version: "0.1.0"
   description: "Compare baseline vs candidate OpenAPI contracts at the after_plan stage to detect breaking changes (PASS/FAIL/UNVERIFIABLE). Advisory, offline, read-only."
-  author: cloopen
-  repository: "https://github.com/howardhe0329/cloopen-api-contract-guard.git"
+  author: Howard He
+  repository: "https://github.com/howardhe0329/openapi-contract-guard.git"
   license: MIT
 
 requires:

@@ -20,7 +20,7 @@ def build_report(*, feature, baseline_meta, candidate_meta, verdict, risks,
             ack += 1
     return {
         "schema_version": "1.0",
-        "tool": "cloopen-api-contract-guard",
+        "tool": "openapi-contract-guard",
         "generated_at": generated_at,
         "feature": feature,
         "baseline": baseline_meta,
